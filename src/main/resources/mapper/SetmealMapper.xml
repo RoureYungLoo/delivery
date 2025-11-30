@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.luruoyang.delivery.mapper.SetmealMapper">
+    <sql id="baseColumnList">
+        id,
+        category_id,
+        name,
+        price,
+        status,
+        code,
+        description,
+        image,
+        create_time,
+        update_time,
+        create_user,
+        update_user,
+        is_deleted
+    </sql>
+    <insert id="save" parameterType="com.luruoyang.delivery.domain.entity.Setmeal" useGeneratedKeys="true"
+            keyColumn="id" keyProperty="id">
+        insert into setmeal
+            value (
+                   #{id},
+                   #{categoryId},
+                   #{name},
+                   #{price},
+                   #{status},
+                   #{code},
+                   #{description},
+                   #{image},
+                   #{createTime},
+                   #{updateTime},
+                   #{createUser},
+                   #{updateUser},
+                   #{isDeleted}
+            )
+    </insert>
+    <update id="updateSetmealById" parameterType="com.luruoyang.delivery.domain.entity.Setmeal">
+        update setmeal
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId},
+            </if>
+            <if test="name != null and name != ''">
+                name = #{name},
+            </if>
+            <if test="price != null">
+                price = #{price},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="code != null and code != ''">
+                code = #{code},
+            </if>
+            <if test="description != null and description != ''">
+                description = #{description},
+            </if>
+            <if test="image != null and image != ''">
+                image = #{image},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+            <if test="createUser != null">
+                create_user = #{createUser},
+            </if>
+            <if test="updateUser != null">
+                update_user = #{updateUser},
+            </if>
+            <if test="isDeleted != null">
+                is_deleted = #{isDeleted},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+    <update id="updateSetmealStatus">
+        update setmeal
+        set
+        status = #{status}
+        where id in
+        <foreach collection="ids" open="(" item="id" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    <delete id="deleteByIds" parameterType="java.lang.Long">
+        update setmeal
+        set is_deleted = 1
+        where id in
+        <foreach collection="array" open="(" item="id" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="findAll" resultType="com.luruoyang.delivery.domain.entity.Setmeal">
+        select s.*,
+               c.name as categoryName
+        from setmeal s
+                 inner join category c on s.category_id = c.id
+        where is_deleted = 0
+    </select>
+    <select id="querySetmealById" resultType="com.luruoyang.delivery.domain.entity.Setmeal"
+            parameterType="java.lang.Long">
+        select
+        <include refid="baseColumnList"/>
+        from setmeal
+        where id = #{id} and is_deleted = 0
+    </select>
+</mapper>

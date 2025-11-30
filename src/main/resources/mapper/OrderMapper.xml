@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.luruoyang.delivery.mapper.OrderMapper">
+
+    <sql id="baseColumnList">
+        id,
+        number,
+        status,
+        user_id,
+        address_book_id,
+        order_time,
+        checkout_time,
+        pay_method,
+        amount,
+        remark,
+        phone,
+        address,
+        user_name,
+        consignee
+    </sql>
+    <sql id="orderByUpdateTime">
+        ORDER BY order_time DESC
+    </sql>
+    <select id="page" resultType="com.luruoyang.delivery.domain.entity.Order"
+            parameterType="com.luruoyang.delivery.domain.req.OrderQueryReq">
+        select
+        <include refid="baseColumnList"/>
+        from orders
+        <where>
+            <if test="number != null and number != ''">
+                AND number like CONCAT('%',#{number},'%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="beginTime != null and endTime != null">
+                AND checkout_time BETWEEN #{beginTime} AND #{endTime}
+            </if>
+            <if test="amount != null">
+                AND amount = #{amount}
+            </if>
+            <if test="phone != null and phone != ''">
+                AND phone = #{phone}
+            </if>
+            <if test="address != null and address != ''">
+                AND address LIKE CONCAT('%',#{address},'%')
+            </if>
+            <if test="userName != null and userName != ''">
+                AND user_name LIKE CONCAT('%',#{userName},'%')
+            </if>
+        </where>
+        <include refid="orderByUpdateTime"/>
+    </select>
+</mapper>

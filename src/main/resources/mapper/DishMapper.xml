@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.luruoyang.delivery.mapper.DishMapper">
+    <sql id="orderByUpdateTime">
+        ORDER BY update_time desc
+    </sql>
+    <sql id="baseColumnList">
+        id,
+        name,
+        category_id,
+        price,
+        code,
+        image,
+        description,
+        status,
+        sort,
+        create_time,
+        update_time,
+        create_user,
+        update_user,
+        is_deleted
+    </sql>
+    <insert id="saveDish">
+        insert into dish
+            value (
+                   #{id},
+                   #{name},
+                   #{categoryId},
+                   #{price},
+                   #{code},
+                   #{image},
+                   #{description},
+                   #{status},
+                   #{sort},
+                   #{createTime},
+                   #{updateTime},
+                   #{createUser},
+                   #{updateUser},
+                   #{isDeleted}
+            )
+    </insert>
+
+    <sql id="setColumnList">
+        <set>
+            <if test="name != null and name != ''">
+                name = #{name},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId},
+            </if>
+            <if test="price != null">
+                price = #{price},
+            </if>
+            <if test="code != null and code != ''">
+                code = #{code},
+            </if>
+            <if test="image != null and image != ''">
+                image = #{image},
+            </if>
+            <if test="description != null and description != ''">
+                description = #{description},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="sort != null">
+                sort = #{sort},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+            <if test="createUser != null">
+                create_user = #{createUser},
+            </if>
+            <if test="updateUser != null">
+                update_user = #{updateUser},
+            </if>
+            <if test="isDeleted != null">
+                is_deleted = #{isDeleted},
+            </if>
+        </set>
+    </sql>
+    <update id="updateDishById">
+        update dish
+        <include refid="setColumnList"/>
+        where id = #{id}
+    </update>
+    <update id="updateDishStatus">
+        update dish
+        set status = #{status}
+        where id in
+        <foreach collection="collection" open="(" item="id" close=")" separator=",">
+            #{id}
+        </foreach>
+    </update>
+    <update id="updateDishStatusBatch">
+        <foreach collection="collection" separator=";" item="item">
+            update dish
+            set
+            status = #{item.status}
+            where id = #{item.id}
+        </foreach>
+        ;
+    </update>
+    <delete id="deleteDishByIds">
+        delete from dish
+        where id in
+        <foreach collection="collection" open="(" item="id" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="findDishPage" resultType="com.luruoyang.delivery.domain.entity.Dish">
+        select
+        <include refid="baseColumnList"/>
+        from dish
+        <include refid="orderByUpdateTime"/>
+    </select>
+    <select id="findDishById" resultType="com.luruoyang.delivery.domain.entity.Dish">
+        select
+        <include refid="baseColumnList"/>
+        from dish
+        where id = #{id}
+        <include refid="orderByUpdateTime"/>
+    </select>
+    <select id="findDishByEntity" resultType="com.luruoyang.delivery.domain.entity.Dish"
+            parameterType="com.luruoyang.delivery.domain.entity.Dish">
+        select
+        <include refid="baseColumnList"/>
+        from dish
+        <where>
+            <if test="categoryId != null">
+                AND category_id = #{categoryId}
+            </if>
+            <if test="true">
+                AND is_deleted = 0
+            </if>
+        </where>
+    </select>
+</mapper>

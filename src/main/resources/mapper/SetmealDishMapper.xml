@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.luruoyang.delivery.mapper.SetmealDishMapper">
+    <insert id="saveSetmealDishes"
+            parameterType="com.luruoyang.delivery.domain.entity.SetmealDish">
+        insert into setmeal_dish
+        values
+        <foreach collection="collection" item="item" separator=",">
+            (
+            #{item.id},
+            #{item.setmealId},
+            #{item.dishId},
+            #{item.name},
+            #{item.price},
+            #{item.copies},
+            #{item.sort},
+            #{item.createTime},
+            #{item.updateTime},
+            #{item.createUser},
+            #{item.updateUser},
+            #{item.isDeleted}
+            )
+        </foreach>
+
+    </insert>
+    <update id="deleteBySetmealId" parameterType="java.lang.Long">
+        update setmeal_dish sd
+        set sd.is_deleted = 1
+        where sd.setmeal_id = #{setmealId}
+    </update>
+    <update id="deleteBySetmealIds" parameterType="java.lang.Long">
+        update setmeal_dish set is_deleted = 1
+        where setmeal_id in
+        <foreach collection="collection" open="(" item="setmealId" separator="," close=")">
+            #{setmealId}
+        </foreach>
+    </update>
+
+    <select id="findSetmealDishesBySetmealId" resultType="com.luruoyang.delivery.domain.entity.SetmealDish"
+            parameterType="java.lang.Long">
+        select id,
+               setmeal_id,
+               dish_id,
+               name,
+               price,
+               copies,
+               sort,
+               create_time,
+               update_time,
+               create_user,
+               update_user,
+               is_deleted
+        from setmeal_dish sd
+        where sd.is_deleted = 0
+          and sd.setmeal_id = #{setmealId}
+    </select>
+</mapper>
