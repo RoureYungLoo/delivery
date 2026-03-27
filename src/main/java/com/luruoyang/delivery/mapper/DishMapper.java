@@ -24,4 +24,6 @@ public interface DishMapper {
   int updateDishStatusBatch(List<Dish> dishList);
 
   List<Dish> findDishByEntity(Dish dish);
+
+  long findDishCountByCategoryId(Long id);
 }

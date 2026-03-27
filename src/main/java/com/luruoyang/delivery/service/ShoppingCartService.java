@@ -1,13 +1,19 @@
 package com.luruoyang.delivery.service;
 
 import com.luruoyang.delivery.common.Result;
+import com.luruoyang.delivery.domain.entity.ShoppingCart;
 
+import java.util.List;
+
+/**
+ * @author luruoyang
+ */
 public interface ShoppingCartService {
-    Result findAll();
+    List<ShoppingCart> findAll();
 
-    Result add(String shoppingCart);
+    Boolean add(String shoppingCart);
 
-    Result clean();
+    Boolean clean();
 
-    Result sub(String shoppingCart);
+    Boolean sub(String shoppingCart);
 }

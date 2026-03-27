@@ -2,6 +2,7 @@ package com.luruoyang.delivery.controller;
 
 import cn.hutool.core.convert.Convert;
 import com.luruoyang.delivery.common.Result;
+import com.luruoyang.delivery.domain.dto.SetmealDto;
 import com.luruoyang.delivery.domain.entity.Setmeal;
 import com.luruoyang.delivery.domain.vo.PageResponseVo;
 import com.luruoyang.delivery.service.SetmealService;
@@ -10,6 +11,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @author luruoyang
@@ -57,5 +59,11 @@ public class SetmealController {
   @ApiOperation("保存套餐")
   public Result<Boolean> saveSetmeal(@RequestBody Setmeal setmeal) {
     return Result.success(setmealService.saveSetmeal(setmeal));
+  }
+
+  @ApiOperation("查询套餐list")
+  @GetMapping("/list")
+  public Result<List<Setmeal>> findSetmealList(Setmeal setmeal) {
+    return Result.success(setmealService.findSetmealList(setmeal));
   }
 }

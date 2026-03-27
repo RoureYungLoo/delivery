@@ -2,6 +2,7 @@ package com.luruoyang.delivery.service;
 
 import com.github.pagehelper.Page;
 import com.luruoyang.delivery.common.Result;
+import com.luruoyang.delivery.domain.dto.SetmealDto;
 import com.luruoyang.delivery.domain.entity.Setmeal;
 import com.luruoyang.delivery.domain.vo.PageResponseVo;
 
@@ -27,4 +28,6 @@ public interface SetmealService {
   PageResponseVo<Setmeal> findSetmealPage(int page, int pageSize);
 
   Boolean saveSetmeal(Setmeal setmeal);
+
+  List<Setmeal> findSetmealList(Setmeal setmeal);
 }

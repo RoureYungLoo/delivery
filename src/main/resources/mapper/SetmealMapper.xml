@@ -101,10 +101,18 @@
     </delete>
     <select id="findAll" resultType="com.luruoyang.delivery.domain.entity.Setmeal">
         select s.*,
-               c.name as categoryName
+        c.name as categoryName
         from setmeal s
-                 inner join category c on s.category_id = c.id
-        where is_deleted = 0
+        inner join category c on s.category_id = c.id
+        <where>
+            AND is_deleted = 0
+            <if test="categoryId != null">
+                AND category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
     </select>
     <select id="querySetmealById" resultType="com.luruoyang.delivery.domain.entity.Setmeal"
             parameterType="java.lang.Long">

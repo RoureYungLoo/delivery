@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.luruoyang.delivery.mapper.ShoppingCartMapper">
+
+    <sql id="baseColumnList">
+        id,
+        name,
+        image,
+        user_id,
+        dish_id,
+        setmeal_id,
+        dish_flavor,
+        number,
+        amount,
+        create_time
+    </sql>
+    <sql id="orderByCreateTime">
+        ORDER BY create_time DESC
+    </sql>
+    <select id="findAll" resultType="com.luruoyang.delivery.domain.entity.ShoppingCart">
+        select
+        <include refid="baseColumnList"/>
+        from shopping_cart
+        <include refid="orderByCreateTime"/>
+    </select>
+</mapper>

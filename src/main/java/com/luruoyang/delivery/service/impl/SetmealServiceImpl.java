@@ -3,6 +3,7 @@ package com.luruoyang.delivery.service.impl;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.luruoyang.delivery.common.BaseContext;
+import com.luruoyang.delivery.domain.dto.SetmealDto;
 import com.luruoyang.delivery.domain.vo.PageResponseVo;
 import com.luruoyang.delivery.mapper.SetmealDishMapper;
 import com.luruoyang.delivery.service.SetmealDishService;
@@ -10,6 +11,7 @@ import com.luruoyang.delivery.service.SetmealService;
 import com.luruoyang.delivery.domain.entity.Setmeal;
 import com.luruoyang.delivery.domain.entity.SetmealDish;
 import com.luruoyang.delivery.mapper.SetmealMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -117,5 +119,10 @@ public class SetmealServiceImpl implements SetmealService {
     });
     setmealDishService.saveSetmealDishes(setmealDishes);
     return true;
+  }
+
+  @Override
+  public List<Setmeal> findSetmealList(Setmeal setmeal) {
+    return setmealMapper.findAll(setmeal);
   }
 }

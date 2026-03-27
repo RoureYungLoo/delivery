@@ -141,4 +141,9 @@
             </if>
         </where>
     </select>
+    <select id="findDishCountByCategoryId" resultType="java.lang.Long">
+        select count(distinct category_id)
+        from dish d
+        where d.category_id = #{categoryId}
+    </select>
 </mapper>

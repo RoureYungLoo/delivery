@@ -17,8 +17,8 @@ import java.io.IOException;
  * @author luruoyang
  */
 @Slf4j
-//@Component // 临时关闭
-//@WebFilter(filterName = "loginFilter", urlPatterns = "/*")
+@Component // 临时关闭
+@WebFilter(filterName = "loginFilter", urlPatterns = "/*")
 public class LoginFilter implements Filter {
 
 

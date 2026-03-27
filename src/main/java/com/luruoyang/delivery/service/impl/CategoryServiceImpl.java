@@ -7,8 +7,11 @@ import com.luruoyang.delivery.common.Result;
 import com.luruoyang.delivery.domain.vo.PageResponseVo;
 import com.luruoyang.delivery.domain.entity.Category;
 import com.luruoyang.delivery.enums.BusinessEnum;
+import com.luruoyang.delivery.enums.CateErrEnum;
 import com.luruoyang.delivery.exception.BusinessException;
+import com.luruoyang.delivery.exception.CateException;
 import com.luruoyang.delivery.mapper.CategoryMapper;
+import com.luruoyang.delivery.mapper.DishMapper;
 import com.luruoyang.delivery.service.CategoryService;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +27,9 @@ public class CategoryServiceImpl implements CategoryService {
 
   @Resource
   private CategoryMapper categoryMapper;
+
+  @Resource
+  private DishMapper dishMapper;
 
   @Override
   public Boolean addCategory(Category category) {
@@ -57,6 +63,10 @@ public class CategoryServiceImpl implements CategoryService {
 
   @Override
   public Boolean removeCategoryById(Long id) {
+    long count = dishMapper.findDishCountByCategoryId(id);
+    if (count != 0) {
+      throw new CateException(CateErrEnum.DISH_ASSOCIATED);
+    }
     int deleted = categoryMapper.deleteById(id);
     return deleted == 1;
   }

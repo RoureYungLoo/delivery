@@ -1,7 +1,12 @@
 package com.luruoyang.delivery.service;
 
-import com.luruoyang.delivery.common.Result;
+import com.luruoyang.delivery.domain.WxUserLoginDto;
 
+import javax.servlet.http.HttpServletRequest;
+
+/**
+ * @author luruoyang
+ */
 public interface UserService {
-    Result login(String phone);
+  boolean login(WxUserLoginDto phone, HttpServletRequest request);
 }

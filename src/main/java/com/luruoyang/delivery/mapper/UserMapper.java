@@ -1,4 +1,12 @@
 package com.luruoyang.delivery.mapper;
 
-public interface UserMapper  {
+import com.luruoyang.delivery.domain.entity.User;
+
+/**
+ * @author luruoyang
+ */
+public interface UserMapper {
+  User findByPhone(String phone);
+
+  int saveUser(User user);
 }
